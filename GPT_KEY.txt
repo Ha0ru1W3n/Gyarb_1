@@ -1,1 +1,1 @@
-//OpenAI key goes here
+//Here was the API key

@@ -1,6 +1,3 @@
-//our preset golden standard for the base converter program,
-//all requirements to achieve this has been specified in the prompt.
-
 package main
 
 import (

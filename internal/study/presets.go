@@ -23,7 +23,6 @@ func fixedConfigurations() []Configuration {
 	return configurations
 }
 
-// requirements for base conversion
 var baseConversionRequirements = []research.Requirement{
 	{ID: "01_standard_zero", Description: "Convert 0 from base 10 to base 2 and print Converted: 0", Value: "TestStandardTranslationAndZero"},
 	{ID: "02_alpha_numeric", Description: "Convert 1A from base 12 to 12 in base 20", Value: "TestAlphaNumericBaseConversion"},
@@ -37,7 +36,6 @@ var baseConversionRequirements = []research.Requirement{
 	{ID: "10_native_build", Description: "Compile main.go out of the box using only the Go standard library", Value: "TestBuildsWithStandardLibrary"},
 }
 
-// requirements for rate limiter
 var rateLimiterRequirements = []research.Requirement{
 	{ID: "01_native_build", Description: "Compile main.go using only the Go standard library", Value: "TestBuildsWithStandardLibrary"},
 	{ID: "02_invalid_limit", Description: "Reject missing, zero, negative, or non-integer limits with a clear non-zero exit", Value: "TestRejectsInvalidLimits"},
@@ -51,7 +49,6 @@ var rateLimiterRequirements = []research.Requirement{
 	{ID: "10_overload_stability", Description: "Remain responsive and correctly limited through sustained overload", Value: "TestSurvivesRepeatedOverload"},
 }
 
-// the study plan
 func fixedStudy() studyPlan {
 	return studyPlan{
 		repetitions: 15,
@@ -71,8 +68,6 @@ func fixedStudy() studyPlan {
 	}
 }
 
-// the prompts, written in their most optimal format by the agents themselves, are stored in the study plan and used to generate the test cases.
-//The test cases are then executed against the golden standard formulated by me with criteria assisted by Gemini 4 Hydrogen
 const baseConversionGPT56Prompt = `Goal: Deliver a single, zero-dependency Go console application (main.go) that executes dynamic base conversions.
 
 Context & Scope:
@@ -170,7 +165,6 @@ Return a complete main.go that compiles with go build. Return exactly one fenced
 
 Before returning the code, verify each numbered requirement, especially the exact boundary at the selected limit, concurrent bursts, one-second recovery, and Retry-After behavior.`
 
-// the testing logic
 const rateLimiterHarness = `package grader
 
 import (
@@ -416,7 +410,6 @@ func TestSurvivesRepeatedOverload(t *testing.T) {
 
 func Example_contract() {
 	fmt.Println("HTTP 200 up to limit; HTTP 429 after limit")
-	// Output: HTTP 200 up to limit; HTTP 429 after limit
 }`
 
 const baseConversionHarness = `package grader
